@@ -4,16 +4,7 @@ A simple and interactive Rolling Dice web application built using **Node.js, Exp
 
 This project generates random dice values and displays dynamic messages based on the result.
 
-## 📸 Screenshots
 
-### Screenshot 1
-![Rolling Dice Screenshot 1](images/1.png)
-
-### Screenshot 2
-![Rolling Dice Screenshot 2](images/2.png)
-
-### Screenshot 3
-![Rolling Dice Screenshot 3](images/3.png)
 
 ## ✨ Features
 
