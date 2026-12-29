@@ -1,0 +1,105 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Postify - Community</title>
+    <link rel="stylesheet" href="/style.css">
+</head>
+<body>
+
+    <nav class="navbar">
+        <div class="nav-container">
+            <a href="/posts" class="logo">postify<span>.</span></a>
+
+            <div class="nav-links">
+                <a href="/posts" class="active">Home</a>
+                <a href="/posts/new" class="create-link">Create post +</a>
+            </div>
+        </div>
+    </nav>
+
+    <main class="container">
+
+        <section class="welcome">
+            <h1>Your community, your voice.</h1>
+            <p>Share ideas, thoughts and conversations with everyone.</p>
+        </section>
+
+        <div class="feed-layout">
+
+            <section class="feed">
+
+                <div class="feed-header">
+                    <h2>Latest posts</h2>
+                    <span><%= posts.length %> posts</span>
+                </div>
+
+                <% if (posts.length === 0) { %>
+                    <div class="empty-state">
+                        <h3>No posts yet</h3>
+                        <p>Be the first to start a conversation.</p>
+                        <a href="/posts/new">Create a post</a>
+                    </div>
+                <% } %>
+
+                <% posts.forEach((post, index) => { %>
+
+                    <article class="post">
+
+                        <div class="post-header">
+                            <div class="avatar">
+                                <%= post.username.charAt(0).toUpperCase() %>
+                            </div>
+
+                            <div class="post-user">
+                                <h3><%= post.username %></h3>
+                                <span>Community member</span>
+                            </div>
+
+                            <button class="more-btn" type="button">···</button>
+                        </div>
+
+                        <div class="post-content">
+                            <p><%= post.content %></p>
+                        </div>
+
+                        <div class="post-bottom">
+                            <span>✦ Community post</span>
+                            <span>Post #<%= posts.length - index %></span>
+                        </div>
+
+                    </article>
+
+                <% }) %>
+
+            </section>
+
+            <aside class="right-sidebar">
+
+                <div class="sidebar-card">
+                    <h3>About Postify</h3>
+                    <p>A simple place to share your thoughts and connect with people.</p>
+                    <div class="sidebar-divider"></div>
+                    <p class="small-text">Be respectful. Be creative. Be yourself.</p>
+                </div>
+
+                <div class="sidebar-card">
+                    <h3>Quick actions</h3>
+                    <a href="/posts/new" class="sidebar-action">＋ Write a post</a>
+                    <a href="/posts" class="sidebar-action">⌂ View feed</a>
+                </div>
+
+            </aside>
+
+        </div>
+
+        <footer>
+            <p>© 2026 Postify. Built for sharing ideas.</p>
+        </footer>
+
+    </main>
+
+</body>
+</html>
